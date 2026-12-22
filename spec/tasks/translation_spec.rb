@@ -79,11 +79,22 @@ describe "rake tasks" do
       expect(cleaner_instance).to have_received(:clean)
     end
 
-    it "triggers i18n task and allows to receive the right arguments" do
-      task.execute(locale: "fr")
-      expect(I18n::Tasks::CLI).to have_received(:start).with(
-        ["add-missing", "--nil-value", ["-l", "fr"]]
-      )
+    context "when a locale is not provided" do
+      it "triggers i18n task and allows to receive the right arguments" do
+        task.execute
+        expect(I18n::Tasks::CLI).to have_received(:start).with(
+          ["add-missing", "--nil-value"]
+        )
+      end
+    end
+
+    context "when a locale is provided" do
+      it "triggers i18n task and allows to receive the right arguments" do
+        task.execute(locale: "fr")
+        expect(I18n::Tasks::CLI).to have_received(:start).with(
+          ["add-missing", "--nil-value", "-l", "fr"]
+        )
+      end
     end
   end
 
@@ -103,9 +114,18 @@ describe "rake tasks" do
       expect(cleaner_instance).to have_received(:clean)
     end
 
-    it "triggers i18n task and allows to receive the right arguments" do
-      task.execute
-      expect(I18n::Tasks::CLI).to have_received(:start).with(["normalize"])
+    context "when a locale is not provided" do
+      it "triggers i18n task and allows to receive the right arguments" do
+        task.execute
+        expect(I18n::Tasks::CLI).to have_received(:start).with(["normalize"])
+      end
+    end
+
+    context "when a locale is provided" do
+      it "triggers i18n task and allows to receive the right arguments" do
+        task.execute(locale: "fr")
+        expect(I18n::Tasks::CLI).to have_received(:start).with(["normalize", "-l", "fr"])
+      end
     end
   end
 
@@ -125,9 +145,18 @@ describe "rake tasks" do
       expect(cleaner_instance).to have_received(:clean)
     end
 
-    it "triggers i18n task and allows to receive the right arguments" do
-      task.execute
-      expect(I18n::Tasks::CLI).to have_received(:start).with(["remove-unused"])
+    context "when a locale is not provided" do
+      it "triggers i18n task and allows to receive the right arguments" do
+        task.execute
+        expect(I18n::Tasks::CLI).to have_received(:start).with(["remove-unused"])
+      end
+    end
+
+    context "when a locale is provided" do
+      it "triggers i18n task and allows to receive the right arguments" do
+        task.execute(locale: "fr")
+        expect(I18n::Tasks::CLI).to have_received(:start).with(["remove-unused", "-l", "fr"])
+      end
     end
   end
 
